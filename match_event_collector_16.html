@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Match Event Collector</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#0b1220;
+  color:white;
+}
+
+/* HEADER */
+
+.header{
+  padding:10px;
+  background:#020617;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+input, select{
+  padding:8px 12px;
+  border-radius:10px;
+  border:none;
+}
+
+/* MAIN */
+
+.main{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-bottom:190px;
+}
+
+.team{
+  padding:10px;
+  transition:.2s;
+}
+
+.team h3{
+  text-align:center;
+  margin:4px 0 8px;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+/* BUTTON GRID */
+
+.row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin:0;
+}
+
+button{
+  padding:18px 10px;
+  border-radius:10px;
+  border:2px solid #000;   /* 👈 border đen */
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+  font-size:15px;
+  line-height:1.25;
+}
+
+/* HOME — STRONG WARM */
+
+.home .r1 button:nth-child(1){background:#7c2d12}
+.home .r1 button:nth-child(2){background:#9a3412}
+.home .r1 button:nth-child(3){background:#b91c1c}
+
+.home .r2 button:nth-child(1){background:#7f1d1d}
+.home .r2 button:nth-child(2){background:#991b1b}
+.home .r2 button:nth-child(3){background:#dc2626}
+
+.home .r3 button:nth-child(1){background:#78350f}
+.home .r3 button:nth-child(2){background:#92400e}
+.home .r3 button:nth-child(3){background:#b45309}
+
+.home .r4 button:nth-child(1){background:#7c2d12}
+.home .r4 button:nth-child(2){background:#c2410c}
+.home .r4 button:nth-child(3){background:#ea580c}
+
+.home .r5 button:nth-child(1){background:#881337}
+.home .r5 button:nth-child(2){background:#9f1239}
+.home .r5 button:nth-child(3){background:#be123c}
+
+/* AWAY — STRONG COOL */
+
+.away .r1 button:nth-child(1){background:#1e3a8a}
+.away .r1 button:nth-child(2){background:#1d4ed8}
+.away .r1 button:nth-child(3){background:#2563eb}
+
+.away .r2 button:nth-child(1){background:#0f766e}
+.away .r2 button:nth-child(2){background:#0d9488}
+.away .r2 button:nth-child(3){background:#14b8a6}
+
+.away .r3 button:nth-child(1){background:#164e63}
+.away .r3 button:nth-child(2){background:#155e75}
+.away .r3 button:nth-child(3){background:#0891b2}
+
+.away .r4 button:nth-child(1){background:#312e81}
+.away .r4 button:nth-child(2){background:#3730a3}
+.away .r4 button:nth-child(3){background:#4338ca}
+
+.away .r5 button:nth-child(1){background:#065f46}
+.away .r5 button:nth-child(2){background:#047857}
+.away .r5 button:nth-child(3){background:#059669}
+
+/* LOG PANEL — 4 dòng */
+
+.logWrap{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:180px;
+  overflow:auto;
+  background:#020617;
+  border-top:1px solid #1f2937;
+}
+
+.log{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.log td,.log th{
+  padding:8px;
+  font-size:14px;
+  border-bottom:1px solid #1f2937;
+}
+
+.clearBtn{
+  background:#dc2626;
+  color:white;
+  padding:6px 12px;
+  border:2px solid #000;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <b>⚽ Match Event Collector</b>
+
+  Match <input id="match">
+
+  Home kit
+  <select id="homeKit" onchange="applyKit()">
+    <option value="#3f1d12">Red</option>
+    <option value="#78350f">Orange</option>
+    <option value="#1e3a8a">Blue</option>
+    <option value="#14532d">Green</option>
+    <option value="#581c87">Purple</option>
+  </select>
+
+  Away kit
+  <select id="awayKit" onchange="applyKit()">
+    <option value="#0f172a">Dark</option>
+    <option value="#1f2937">Gray</option>
+    <option value="#083344">Teal</option>
+    <option value="#172554">Navy</option>
+    <option value="#052e16">Green</option>
+  </select>
+
+  <button onclick="exportCSV()">Export Excel</button>
+  <button onclick="clearAll()">Clear All</button>
+</div>
+
+<div class="main">
+<div id="home" class="team home"></div>
+<div id="away" class="team away"></div>
+</div>
+
+<div class="logWrap">
+<table class="log">
+<thead>
+<tr>
+<th>Time</th>
+<th>Team</th>
+<th>Event</th>
+<th>Player #</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="logBody"></tbody>
+</table>
+</div>
+
+<script>
+const rows=[
+
+["Home Poss — KS sân nhà","Attack Poss — KS tấn công","Poss Loss — Mất KS"],
+["Penalty Area — V16m50","Goal Attempt — Dứt điểm","Corner — Phạt góc"],
+["Horizontal — Chuyền ngang","Back — Chuyền về","Across — Xuyên tuyến"],
+["Long Ball — Bóng dài","Cross — Tạt biên","Through Ball — Chọc khe"],
+["Dribble — Rê bóng","Offside — Việt vị","Foul — Phạm lỗi"]
+
+];
+
+function build(div,team){
+ div.innerHTML="<h3>"+team+"</h3>";
+ rows.forEach((r,i)=>{
+   const d=document.createElement("div");
+   d.className="row r"+(i+1);
+   r.forEach(t=>{
+     const b=document.createElement("button");
+     b.innerText=t;
+     b.onclick=()=>addEvent(team,t);
+     d.appendChild(b);
+   });
+   div.appendChild(d);
+ });
+}
+
+build(home,"HOME");
+build(away,"AWAY");
+
+function applyKit(){
+  home.style.background = homeKit.value;
+  away.style.background = awayKit.value;
+}
+
+applyKit();
+
+let logs=[];
+
+function addEvent(team,event){
+ logs.unshift({
+   id:Date.now()+Math.random(),
+   time:new Date().toLocaleTimeString(),
+   team,event,player:""
+ });
+ render();
+}
+
+function render(){
+ logBody.innerHTML="";
+ logs.slice(0,20).forEach(l=>{
+  logBody.innerHTML+=`
+  <tr>
+   <td>${l.time}</td>
+   <td>${l.team}</td>
+   <td>${l.event}</td>
+   <td><input style="width:60px"
+       onchange="setP(${l.id},this.value)"
+       value="${l.player}"></td>
+   <td><button class="clearBtn"
+       onclick="del(${l.id})">Clear</button></td>
+  </tr>`;
+ });
+}
+
+function setP(id,v){
+ logs=logs.map(x=>x.id===id?{...x,player:v}:x);
+}
+
+function del(id){
+ logs=logs.filter(x=>x.id!==id);
+ render();
+}
+
+function clearAll(){
+ logs=[];
+ render();
+}
+
+function exportCSV(){
+ let csv="time,team,event,player\n";
+ logs.forEach(l=>{
+  csv+=`${l.time},${l.team},${l.event},${l.player}\n`;
+ });
+ const blob=new Blob([csv]);
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="match.csv";
+ a.click();
+}
+</script>
+
+</body>
+</html>
