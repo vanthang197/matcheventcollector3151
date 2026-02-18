@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Match Event Collector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
 body{
@@ -12,24 +13,34 @@ body{
   color:white;
 }
 
-/* HEADER */
+/* ===== HEADER ===== */
 
 .header{
   padding:10px;
   background:#020617;
   display:flex;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
   align-items:center;
 }
 
-input, select{
-  padding:8px 12px;
-  border-radius:10px;
+.header input,
+.header select{
+  padding:8px;
+  border-radius:8px;
   border:none;
 }
 
-/* MAIN */
+.header button{
+  color:#000;
+  background:#e5e7eb;
+  border:2px solid #000;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+/* ===== MAIN ===== */
 
 .main{
   display:grid;
@@ -39,82 +50,71 @@ input, select{
 }
 
 .team{
-  padding:10px;
+  padding:8px;
   transition:.2s;
 }
 
 .team h3{
   text-align:center;
-  margin:4px 0 8px;
-  font-size:14px;
+  margin:4px 0 6px;
+  font-size:13px;
   letter-spacing:1px;
 }
 
-/* BUTTON GRID */
+/* ===== BUTTON GRID ===== */
 
 .row{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:2px;
-  margin:0;
+  gap:3px;
 }
 
 button{
-  padding:18px 10px;
+  padding:16px 8px;
   border-radius:10px;
-  border:2px solid #000;   /* 👈 border đen */
+  border:2px solid #000;
   font-weight:bold;
   cursor:pointer;
   color:white;
-  font-size:15px;
-  line-height:1.25;
+  font-size:14px;
+  line-height:1.2;
 }
 
-/* HOME — STRONG WARM */
+/* ===== EVENT COLOR SETS ===== */
 
 .home .r1 button:nth-child(1){background:#7c2d12}
 .home .r1 button:nth-child(2){background:#9a3412}
 .home .r1 button:nth-child(3){background:#b91c1c}
-
 .home .r2 button:nth-child(1){background:#7f1d1d}
 .home .r2 button:nth-child(2){background:#991b1b}
 .home .r2 button:nth-child(3){background:#dc2626}
-
 .home .r3 button:nth-child(1){background:#78350f}
 .home .r3 button:nth-child(2){background:#92400e}
 .home .r3 button:nth-child(3){background:#b45309}
-
 .home .r4 button:nth-child(1){background:#7c2d12}
 .home .r4 button:nth-child(2){background:#c2410c}
 .home .r4 button:nth-child(3){background:#ea580c}
-
 .home .r5 button:nth-child(1){background:#881337}
 .home .r5 button:nth-child(2){background:#9f1239}
 .home .r5 button:nth-child(3){background:#be123c}
 
-/* AWAY — STRONG COOL */
-
 .away .r1 button:nth-child(1){background:#1e3a8a}
 .away .r1 button:nth-child(2){background:#1d4ed8}
 .away .r1 button:nth-child(3){background:#2563eb}
-
 .away .r2 button:nth-child(1){background:#0f766e}
 .away .r2 button:nth-child(2){background:#0d9488}
 .away .r2 button:nth-child(3){background:#14b8a6}
-
 .away .r3 button:nth-child(1){background:#164e63}
 .away .r3 button:nth-child(2){background:#155e75}
 .away .r3 button:nth-child(3){background:#0891b2}
-
 .away .r4 button:nth-child(1){background:#312e81}
 .away .r4 button:nth-child(2){background:#3730a3}
 .away .r4 button:nth-child(3){background:#4338ca}
-
 .away .r5 button:nth-child(1){background:#065f46}
 .away .r5 button:nth-child(2){background:#047857}
 .away .r5 button:nth-child(3){background:#059669}
 
-/* LOG PANEL — 4 dòng */
+/* ===== LOG ===== */
 
 .logWrap{
   position:fixed;
@@ -133,17 +133,28 @@ button{
 }
 
 .log td,.log th{
-  padding:8px;
-  font-size:14px;
+  padding:6px;
+  font-size:13px;
   border-bottom:1px solid #1f2937;
 }
 
 .clearBtn{
   background:#dc2626;
   color:white;
-  padding:6px 12px;
   border:2px solid #000;
-  border-radius:8px;
+  border-radius:6px;
+  padding:4px 8px;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width:700px){
+  .main{ grid-template-columns:1fr; margin-bottom:160px; }
+  .logWrap{ height:150px; }
+}
+
+@media (max-height:500px){
+  .logWrap{ height:110px; }
 }
 </style>
 </head>
@@ -157,20 +168,24 @@ button{
 
   Home kit
   <select id="homeKit" onchange="applyKit()">
-    <option value="#3f1d12">Red</option>
-    <option value="#78350f">Orange</option>
-    <option value="#1e3a8a">Blue</option>
-    <option value="#14532d">Green</option>
-    <option value="#581c87">Purple</option>
+    <option value="#ffffff">White</option>
+    <option value="#000000">Black</option>
+    <option value="#dc2626">Red</option>
+    <option value="#2563eb">Blue</option>
+    <option value="#16a34a">Green</option>
+    <option value="#eab308">Yellow</option>
+    <option value="#ea580c">Orange</option>
   </select>
 
   Away kit
   <select id="awayKit" onchange="applyKit()">
-    <option value="#0f172a">Dark</option>
-    <option value="#1f2937">Gray</option>
-    <option value="#083344">Teal</option>
-    <option value="#172554">Navy</option>
-    <option value="#052e16">Green</option>
+    <option value="#000000">Black</option>
+    <option value="#ffffff">White</option>
+    <option value="#2563eb">Blue</option>
+    <option value="#dc2626">Red</option>
+    <option value="#16a34a">Green</option>
+    <option value="#eab308">Yellow</option>
+    <option value="#ea580c">Orange</option>
   </select>
 
   <button onclick="exportCSV()">Export Excel</button>
@@ -185,13 +200,7 @@ button{
 <div class="logWrap">
 <table class="log">
 <thead>
-<tr>
-<th>Time</th>
-<th>Team</th>
-<th>Event</th>
-<th>Player #</th>
-<th></th>
-</tr>
+<tr><th>Time</th><th>Team</th><th>Event</th><th>#</th><th></th></tr>
 </thead>
 <tbody id="logBody"></tbody>
 </table>
@@ -199,13 +208,11 @@ button{
 
 <script>
 const rows=[
-
-["Home Poss — KS sân nhà","Attack Poss — KS tấn công","Poss Loss — Mất KS"],
+["Home Poss — KS nhà","Attack Poss — KS công","Poss Loss — Mất KS"],
 ["Penalty Area — V16m50","Goal Attempt — Dứt điểm","Corner — Phạt góc"],
-["Horizontal — Chuyền ngang","Back — Chuyền về","Across — Xuyên tuyến"],
-["Long Ball — Bóng dài","Cross — Tạt biên","Through Ball — Chọc khe"],
-["Dribble — Rê bóng","Offside — Việt vị","Foul — Phạm lỗi"]
-
+["Horizontal — Ngang","Back — Về","Across — Xuyên Tuyến"],
+["Long Ball — Dài","Cross — Tạt","Through — Chọc khe"],
+["Dribble — Rê","Offside — Việt vị","Foul — Phạm lỗi"]
 ];
 
 function build(div,team){
@@ -226,9 +233,19 @@ function build(div,team){
 build(home,"HOME");
 build(away,"AWAY");
 
+function textColor(bg){
+ const c=bg.substring(1);
+ const r=parseInt(c.substr(0,2),16);
+ const g=parseInt(c.substr(2,2),16);
+ const b=parseInt(c.substr(4,2),16);
+ return ((r*299+g*587+b*114)/1000)>=128?'black':'white';
+}
+
 function applyKit(){
-  home.style.background = homeKit.value;
-  away.style.background = awayKit.value;
+ home.style.background=homeKit.value;
+ away.style.background=awayKit.value;
+ home.style.color=textColor(homeKit.value);
+ away.style.color=textColor(awayKit.value);
 }
 
 applyKit();
@@ -246,17 +263,17 @@ function addEvent(team,event){
 
 function render(){
  logBody.innerHTML="";
- logs.slice(0,20).forEach(l=>{
+ logs.forEach(l=>{
   logBody.innerHTML+=`
   <tr>
    <td>${l.time}</td>
    <td>${l.team}</td>
    <td>${l.event}</td>
-   <td><input style="width:60px"
+   <td><input style="width:55px"
        onchange="setP(${l.id},this.value)"
        value="${l.player}"></td>
    <td><button class="clearBtn"
-       onclick="del(${l.id})">Clear</button></td>
+       onclick="del(${l.id})">X</button></td>
   </tr>`;
  });
 }
@@ -275,12 +292,16 @@ function clearAll(){
  render();
 }
 
+/* ✅ UTF-8 BOM EXPORT — FIX LỖI FONT VIỆT */
+
 function exportCSV(){
  let csv="time,team,event,player\n";
  logs.forEach(l=>{
   csv+=`${l.time},${l.team},${l.event},${l.player}\n`;
  });
- const blob=new Blob([csv]);
+
+ const BOM="\uFEFF";
+ const blob=new Blob([BOM+csv],{type:"text/csv;charset=utf-8;"});
  const a=document.createElement("a");
  a.href=URL.createObjectURL(blob);
  a.download="match.csv";
